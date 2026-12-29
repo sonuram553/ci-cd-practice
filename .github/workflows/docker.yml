@@ -1,0 +1,20 @@
+name: Docker
+
+on: pull_request
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          load: true
+          tags: shopping-list
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - run: docker image ls
+      - run: docker run -d -p 8080:80 shopping-list
+      - run: curl -si --retry 5 --retry-all-errors http://localhost:8080/ci-cd-practice/
+      - run: docker build -q --target build -t build-stage . && docker image ls build-stage
