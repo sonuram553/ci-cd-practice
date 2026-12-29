@@ -22,6 +22,7 @@ form.addEventListener('submit', (event) => {
   const data = new FormData(form);
   items = addItem(items, String(data.get('name')), Number(data.get('price')));
   form.reset();
+  render();
 });
 
 render();
