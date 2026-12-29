@@ -36,9 +36,17 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
 
   inspect:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
       - run: ls -R dist
