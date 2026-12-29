@@ -50,3 +50,11 @@ jobs:
           name: dist
           path: dist
       - run: ls -R dist
+
+  checks:
+    if: always()
+    needs: [lint, test, build]
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
