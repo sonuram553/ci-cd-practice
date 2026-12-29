@@ -2,10 +2,10 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: 'e2e',
-  use: { baseURL: 'http://localhost:4173' },
+  use: { baseURL: 'http://localhost:4173/ci-cd-practice/' },
   webServer: {
     command: 'npm run preview',
-    url: 'http://localhost:4173',
+    url: 'http://localhost:4173/ci-cd-practice/',
     reuseExistingServer: !process.env.CI,
   },
 });
