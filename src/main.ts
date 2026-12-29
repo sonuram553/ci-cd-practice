@@ -1,4 +1,4 @@
-import { addItem, total, type Item } from './list';
+import { addItem, totalPrice, type Item } from './list';
 
 let items: Item[] = [];
 
@@ -14,7 +14,7 @@ function render() {
       return li;
     }),
   );
-  totalText.textContent = `₹${total(items)}`;
+  totalText.textContent = `₹${totalPrice(items)}`;
 }
 
 form.addEventListener('submit', (event) => {

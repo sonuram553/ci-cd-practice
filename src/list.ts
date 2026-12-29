@@ -14,6 +14,6 @@ export function addItem(items: Item[], name: string, price: number): Item[] {
   return [...items, { name, price, quantity: 1 }];
 }
 
-export function total(items: Item[]): number {
+export function totalPrice(items: Item[]): number {
   return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }

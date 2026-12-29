@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { addItem, total } from './list';
+import { addItem, totalPrice } from './list';
 
 test('adding the same item twice raises its quantity', () => {
   const once = addItem([], 'Milk', 60);
@@ -12,5 +12,5 @@ test('total multiplies price by quantity', () => {
     { name: 'Milk', price: 60, quantity: 2 },
     { name: 'Bread', price: 45, quantity: 1 },
   ];
-  expect(total(items)).toBe(165);
+  expect(totalPrice(items)).toBe(165);
 });
